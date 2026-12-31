@@ -16,6 +16,7 @@ import LevelRangeSelector from "../../components/game/LevelRangeSelector";
 import DateTimeSelector from "../../components/game/DateTimeSelector";
 import TierSelector from "../../components/game/TierSelector";
 import TimeDetails from "../../components/game/TimeDetails";
+import { calcReleaseDate } from "../../utils/releasedate";
 import { useGame } from "../../api/games";
 
 export function EditGamePage() {
@@ -146,8 +147,8 @@ function GameForm(props) {
               setValues({
                 ...values,
                 datetime: val,
-                datetime_release: values.staged ? addWeeks(val, -2) : values.datetime_release,
-                datetime_open_release: addWeeks(val, -1),
+                datetime_release: calcReleaseDate(val, values.staged, !!(values.variant == "Resident AL"), true),
+                datetime_open_release: calcReleaseDate(val, values.staged, !!(values.variant == "Resident AL"), false),
               });
             }}
           />
